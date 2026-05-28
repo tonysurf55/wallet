@@ -1,0 +1,96 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WalletStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum MerchantStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum TransactionType {
+  CHARGE
+  REFUND
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESS
+  DECLINED
+}
+
+model Wallet {
+  id           String        @id @default(uuid())
+  ownerName    String
+  currency     String
+  balance      BigInt        @default(0)
+  status       WalletStatus  @default(ACTIVE)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  transactions  Transaction[]
+  ledgerEntries LedgerEntry[]
+
+  @@map("wallets")
+}
+
+model Merchant {
+  id        String         @id @default(uuid())
+  name      String
+  status    MerchantStatus @default(ACTIVE)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  transactions Transaction[]
+
+  @@map("merchants")
+}
+
+model Transaction {
+  id                    String            @id @default(uuid())
+  walletId              String
+  merchantId            String
+  type                  TransactionType
+  amount                BigInt
+  currency              String
+  status                TransactionStatus @default(PENDING)
+  failureReason         String?
+  originalTransactionId String?
+  clientRequestId       String            @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  wallet         Wallet        @relation(fields: [walletId], references: [id])
+  merchant       Merchant      @relation(fields: [merchantId], references: [id])
+  ledgerEntries  LedgerEntry[]
+
+  @@map("transactions")
+}
+
+model LedgerEntry {
+  id            String          @id @default(uuid())
+  walletId      String
+  transactionId String
+  type          TransactionType
+  amount        BigInt
+  currency      String
+  createdAt     DateTime        @default(now())
+
+  wallet      Wallet      @relation(fields: [walletId], references: [id])
+  transaction Transaction @relation(fields: [transactionId], references: [id])
+
+  @@map("ledger_entries")
+}

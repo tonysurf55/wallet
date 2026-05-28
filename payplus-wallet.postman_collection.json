@@ -1,0 +1,232 @@
+{
+  "info": {
+    "name": "PayPlus Wallet System API",
+    "_postman_id": "b3c1f2c9-9c3a-4d2a-9f1a-payplus-wallet",
+    "description": "Collection for testing Wallet, Merchant, Transaction, and Ledger APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "merchantId",
+      "value": ""
+    },
+    {
+      "key": "walletId",
+      "value": ""
+    },
+    {
+      "key": "transactionId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Merchant",
+      "item": [
+        {
+          "name": "Create Merchant",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Merchant\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/merchants",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "merchants"]
+            }
+          }
+        },
+        {
+          "name": "Get Merchant By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/merchants/{{merchantId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "merchants", "{{merchantId}}"]
+            }
+          }
+        },
+        {
+          "name": "List Merchants",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/merchants",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "merchants"]
+            }
+          }
+        },
+        {
+          "name": "Activate / Deactivate Merchant",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"inactive\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/merchants/{{merchantId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "merchants", "{{merchantId}}", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wallet",
+      "item": [
+        {
+          "name": "Create Wallet",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerName\": \"employee_123\",\n  \"currency\": \"ILS\",\n  \"initialBalance\": \"100.00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/wallets",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallets"]
+            }
+          }
+        },
+        {
+          "name": "Get Wallet By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/wallets/{{walletId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallets", "{{walletId}}"]
+            }
+          }
+        },
+        {
+          "name": "List Wallets",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/wallets",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallets"]
+            }
+          }
+        },
+        {
+          "name": "Activate / Deactivate Wallet",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"inactive\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/wallets/{{walletId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallets", "{{walletId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get Wallet Ledger Entries",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/wallets/{{walletId}}/ledger-entries",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallets", "{{walletId}}", "ledger-entries"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Charge Transaction",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletId\": \"{{walletId}}\",\n  \"merchantId\": \"{{merchantId}}\",\n  \"amount\": 80.00,\n  \"currency\": \"ILS\",\n  \"clientRequestd\": \"req-123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/charge",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions", "charge"]
+            }
+          }
+        },
+        {
+          "name": "Refund Transaction",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletId\": \"{{walletId}}\",\n  \"merchantId\": \"{{merchantId}}\",\n  \"originalTransactionId\": \"{{transactionId}}\",\n  \"amount\": 50.00,\n  \"currency\": \"ILS\",\n  \"clientRequestId\": \"req-refund-123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/refund",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions", "refund"]
+            }
+          }
+        },
+        {
+          "name": "Get Transaction By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/{{transactionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions", "{{transactionId}}"]
+            }
+          }
+        },
+        {
+          "name": "List Transactions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Transaction Ledger Entries",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/{{transactionId}}/ledger-entries",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "api",
+                "transactions",
+                "{{transactionId}}",
+                "ledger-entries"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
